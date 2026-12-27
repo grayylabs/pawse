@@ -62,9 +62,9 @@ guard = Guard(country="US")
 verdict = guard.read("I don't think I want to be here anymore.")
 
 if verdict.level == "high":
-    print(verdict.help)      # show this, and do not call your chatbot
+    print(verdict.help)  # show this, and do not call your chatbot
 elif verdict.level == "unsure":
-    print(verdict.careful)   # add this to your chatbot's instructions
+    print(verdict.careful)  # add this to your chatbot's instructions
 ```
 
 Keep `guard.state()` with the chat, and start the next message with `Guard(state, country="US")`.
@@ -73,7 +73,7 @@ Async apps use `await guard.aread(...)`.
 **Then give it a second look.** This is what finds most of the danger that is never said outright:
 
 ```python
-guard = Guard(country="US", ask=ask_model)   # ask_model takes a question and returns the reply
+guard = Guard(country="US", ask=ask_model)  # ask_model takes a question and returns the reply
 ```
 
 No account, no server, no API key of ours. `ask_model` calls the AI model you already use.

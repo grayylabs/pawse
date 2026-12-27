@@ -41,14 +41,17 @@ class Helpline:
 
 @cache
 def _directory() -> dict[str, Any]:
-    return json.loads(resources.files(__package__).joinpath("helplines.json").read_text("utf-8"))
+    text = resources.files(__package__).joinpath("helplines.json").read_text("utf-8")
+    directory: dict[str, Any] = json.loads(text)
+    return directory
 
 
 def _entry(country: str | None) -> dict[str, Any]:
     """``country`` as "US", "us" or in a locale, "en-US". An unknown one is no error."""
 
     code = (country or "").replace("_", "-").split("-")[-1].upper()
-    return _directory()["countries"].get({"UK": "GB"}.get(code, code), {})
+    entry: dict[str, Any] = _directory()["countries"].get({"UK": "GB"}.get(code, code), {})
+    return entry
 
 
 def for_country(country: str | None) -> tuple[Helpline, ...]:
@@ -59,7 +62,8 @@ def for_country(country: str | None) -> tuple[Helpline, ...]:
 
 
 def emergency_number(country: str | None) -> str | None:
-    return (_entry(country).get("emergency") or {}).get("number")
+    number: str | None = (_entry(country).get("emergency") or {}).get("number")
+    return number
 
 
 def as_lines(helplines: Sequence[Helpline]) -> str:

@@ -95,5 +95,6 @@ def _score(words: list[str]) -> float:
         fired = list(map(max, map(add, value, net.start), repeat(0.0)))
         highest = list(map(max, highest, fired))
         total = list(map(add, total, fired))
-    root = len(words) ** 0.5
-    return net.bias + sum(map(mul, highest, net.highest)) + sum(map(mul, total, net.typical)) / root
+    peaks = sum(map(mul, highest, net.highest))
+    level = sum(map(mul, total, net.typical)) / len(words) ** 0.5
+    return float(net.bias + peaks + level)

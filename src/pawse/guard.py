@@ -114,11 +114,12 @@ class Guard:
             return verdict
         reply, failure = None, None
         try:
+            asked: Any  # an awaitable, either way
             if _is_async(self._ask):
                 asked = self._ask(verdict.question)
             else:
                 asked = asyncio.to_thread(self._ask, verdict.question)
-            reply = await asyncio.wait_for(asked, self._timeout)  # type: ignore[arg-type]
+            reply = await asyncio.wait_for(asked, self._timeout)
         except Exception as error:
             failure = type(error).__name__
         return self._second(reply, failure)
