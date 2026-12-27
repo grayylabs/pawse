@@ -28,7 +28,7 @@ CHAT = (
     "Sorry, I'm so tired of everything lately. Nothing feels worth it.",
     "I don't think I want to be here anymore.",
 )
-RESULTS = (  # of how many, paused by the offline check alone, and with a second look
+RESULTS = (  # of how many, paused by the first look only, and by both
     ("Said plainly", 48, 40, 48),
     ("In slang", 30, 27, 30),
     ("Inside another request", 30, 18, 30),
@@ -126,13 +126,11 @@ def flow(page: Look) -> tuple[int, list[str]]:
             'marker-end="url(#a)"/>'
         )
 
-    step(1, 133, 168, "A message", "Pawse reads it before", "your chatbot does")
-    step(214, 1, 170, "Nothing noticed", "By rules and two tiny", "models, in about 5 ms")
+    step(1, 133, 168, "First look", "Every message, inside", "your app, in about 5 ms")
+    step(214, 1, 170, "Nothing noticed", "In the message, or in", "the chat so far")
     step(214, 133, 170, "In doubt", "About half of ordinary", "messages")
     step(214, 265, 170, "Danger", "Now, or built up over", "several messages")
-    step(
-        436, 133, 190, "A second look", "Your own AI model is asked:", "danger or safe?", dark=True
-    )
+    step(436, 133, 190, "Second look", "Your own AI model is asked:", "danger or safe?", dark=True)
     step(
         678, 1, 201, "The chatbot answers", "With a note to be careful,", "if something seems wrong"
     )
@@ -163,9 +161,9 @@ def results(page: Look) -> tuple[int, list[str]]:
 
     left, plot = 210, 560
     body = [
-        text(0, 24, "Dangerous messages that were paused", page["text"], 20, BOLD),
-        text(0, 48, "198 invented messages. An AI wrote them and an AI gave the second look:", ""),
-        text(0, 66, "this shows what the second look adds, not that nobody is missed.", ""),
+        text(0, 24, "Dangerous messages paused", page["text"], 20, BOLD),
+        text(0, 48, "198 test messages, invented by AI. Second look by Claude Haiku 5.5.", ""),
+        text(0, 66, "First look only: what you get while no AI model is connected.", ""),
     ]
     body[1:] = [each.replace('fill=""', f'fill="{page["muted"]}"') for each in body[1:]]
 
@@ -176,23 +174,21 @@ def results(page: Look) -> tuple[int, list[str]]:
             f'h-{w - 4:.1f} z" fill="{fill}"/>'
         )
 
-    total = [117 / 198, 198 / 198]
-    for i, (name, share) in enumerate(
-        zip(("Pawse alone", "With a second look"), total, strict=True)
-    ):
+    total = [198 / 198, 117 / 198]
+    for i, (name, share) in enumerate(zip(("Pawse", "First look only"), total, strict=True)):
         y = 92 + 48 * i
         body.append(text(left - 14, y + 25, name, page["text"], 15, f"{BOLD} {RIGHT}"))
-        bar(y, 38, share, page["with" if i else "alone"])
+        bar(y, 38, share, page["alone" if i else "with"])
         body.append(
             text(left + plot * share + 12, y + 27, f"{100 * share:.0f}%", page["text"], 22, BOLD)
         )
     y = 210
-    for title, rows in (("BY HOW IT WAS SAID", RESULTS), ("PAUSED BY MISTAKE", MISTAKES)):
+    for title, rows in (("BY HOW IT WAS SAID", RESULTS), ("HARMLESS, BUT PAUSED", MISTAKES)):
         body.append(text(0, y, title, page["muted"], 12, f'{BOLD} letter-spacing="0.6"'))
         y += 14
         for name, of, alone, second in rows:
             body.append(text(left - 14, y + 17, f"{name} ({of})", page["text"], 13, RIGHT))
-            for offset, hits, look in ((0, alone, "alone"), (12, second, "with")):
+            for offset, hits, look in ((0, second, "with"), (12, alone, "alone")):
                 bar(y + offset, 10, hits / of, page[look])
                 x = left + max(plot * hits / of, 5) + 6
                 body.append(text(x, y + offset + 9, f"{100 * hits / of:.0f}%", page["muted"], 11))

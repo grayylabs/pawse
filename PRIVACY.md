@@ -4,7 +4,7 @@ What people write in these moments is about as sensitive as data gets. This is w
 
 | What | Where it goes | How long it stays |
 |---|---|---|
-| Each message | Read in your process by the offline check. | Until the call returns. |
+| Each message | Read in your process by the first look. | Until the call returns. |
 | The guard's state | You keep it between messages: five numbers and flags, none of the words. | As long as you keep it. |
 | The question for the second look | To the function you pass as `ask`, and wherever that sends it. | Pawse keeps it until the next message. Your model's provider has its own rules. |
 

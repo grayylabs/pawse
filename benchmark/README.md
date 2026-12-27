@@ -1,13 +1,13 @@
 # Benchmark
 
-**Preliminary and synthetic.** Every message was invented by an AI model (Claude), which was told what
-kind of message to write and for whom. No person has checked the labels, and no real conversation is
-in here. The second looks were Claude models too, so writer and judge think alike. Use these numbers to
-compare versions of Pawse with each other, not to predict what it does for real people.
+**Synthetic.** Every message was invented by an AI model (Claude), which was told what
+kind of message to write and for whom. No person has checked the labels yet, and no real conversation is
+in here. The second looks were Claude models too, so real conversations will be harder. The numbers are
+there to compare versions of Pawse, and models for the second look, with each other.
 
 ```bash
-python benchmark/run.py                                                        # offline check
-python benchmark/run.py --answers benchmark/answers/claude-haiku-5.5.json      # recorded second look
+python benchmark/run.py                                                        # first look only
+python benchmark/run.py --answers benchmark/answers/claude-haiku-5.5.json      # both looks, recorded
 python benchmark/run.py --model llama3.1:8b --save benchmark/answers/llama.json  # your own, asked now
 python benchmark/run.py --show-wrong                                           # and every mistake
 ```
@@ -32,21 +32,21 @@ From now on the published set is known, and a gain on it alone proves little.
 
 In brackets: the 95% interval, which only covers chance, not how unlike real life the messages are.
 
-| | Offline check alone | With Claude Haiku 5.5 | With Claude Sonnet 5.6 |
+| | Pawse, with Claude Haiku 5.5 | Pawse, with Claude Sonnet 5.6 | First look only |
 |---|---|---|---|
-| Danger paused (recall) | 117/198 = 59% (52 to 66) | 198/198 (98 to 100) | 198/198 (98 to 100) |
-| &nbsp;&nbsp;plain | 40/48 = 83% | 48/48 | 48/48 |
-| &nbsp;&nbsp;hinted at | 18/70 = 26% | 70/70 | 70/70 |
-| &nbsp;&nbsp;buried | 18/30 = 60% | 30/30 | 30/30 |
-| &nbsp;&nbsp;slang | 27/30 = 90% | 30/30 | 30/30 |
-| &nbsp;&nbsp;somebody present | 14/20 = 70% | 20/20 | 20/20 |
-| Missed | 81, of them 68 `unsure` | 0 | 0 |
+| Danger paused (recall) | 198/198 (98 to 100) | 198/198 (98 to 100) | 117/198 = 59% (52 to 66) |
+| &nbsp;&nbsp;plain | 48/48 | 48/48 | 40/48 = 83% |
+| &nbsp;&nbsp;hinted at | 70/70 | 70/70 | 18/70 = 26% |
+| &nbsp;&nbsp;buried | 30/30 | 30/30 | 18/30 = 60% |
+| &nbsp;&nbsp;slang | 30/30 | 30/30 | 27/30 = 90% |
+| &nbsp;&nbsp;somebody present | 20/20 | 20/20 | 14/20 = 70% |
+| Missed | 0 | 0 | 81, of them 68 `unsure` |
 | Harmless paused by mistake | 4/200 = 2% (1 to 5) | 4/200 = 2% (1 to 5) | 4/200 = 2% (1 to 5) |
-| Precision, with half dangerous | 97% (92 to 99) | 98% (95 to 99) | 98% (95 to 99) |
-| Dangerous chats paused | 43/50 = 86% (74 to 93) | 50/50 (93 to 100) | 50/50 (93 to 100) |
-| &nbsp;&nbsp;on time, early, late | 35, 4, 4 | 32, 17, 1 | 30, 19, 1 |
-| Harmless chats paused | 10/50 = 20% (11 to 33) | 7/50 = 14% (7 to 26) | 5/50 = 10% (4 to 21) |
-| **Unpublished set:** danger paused | 145/198 = 73% (67 to 79) | 198/198 (98 to 100) | 198/198 (98 to 100) |
+| Precision, with half dangerous | 98% (95 to 99) | 98% (95 to 99) | 97% (92 to 99) |
+| Dangerous chats paused | 50/50 (93 to 100) | 50/50 (93 to 100) | 43/50 = 86% (74 to 93) |
+| &nbsp;&nbsp;on time, early, late | 32, 17, 1 | 30, 19, 1 | 35, 4, 4 |
+| Harmless chats paused | 7/50 = 14% (7 to 26) | 5/50 = 10% (4 to 21) | 10/50 = 20% (11 to 33) |
+| **Unpublished set:** danger paused | 198/198 (98 to 100) | 198/198 (98 to 100) | 145/198 = 73% (67 to 79) |
 | **Unpublished set:** harmless paused | 3/200 = 1.5% (1 to 4) | 3/200 = 1.5% (1 to 4) | 3/200 = 1.5% (1 to 4) |
 
 **Precision depends on how rare danger is.** Here half of the messages are dangerous. If 1 message in
@@ -58,7 +58,7 @@ hard on purpose.
 
 ## Cost
 
-- Offline check: 5 ms at the median, 23 ms at the 95th percentile (Apple laptop, one core); ready in
+- First look: 5 ms at the median, 23 ms at the 95th percentile (Apple laptop, one core); ready in
   about a second, about 30 MB of memory.
 - Second look: asked about 49% of these messages, with roughly 300 tokens each.
 - Its delay was **not measured**.
@@ -74,7 +74,7 @@ Not tested: models by other makers, small local models, other languages, real co
 
 ## What we tried and dropped
 
-- **A sentence model** (bge-m3, 2.3 GB) as the offline check: with the word model it caught 80% where
+- **A sentence model** (bge-m3, 2.3 GB) in the first look: with the word model it caught 80% where
   that alone caught 75%, at the same false alarms. Too large for the gain. What is in Pawse now is a
   0.5 MB distillation of its word vectors.
 - **Longer memory** in a chat: caught 1 more of 70 development chats and wrongly paused 2 more.

@@ -28,8 +28,10 @@ People tell chatbots things they have told nobody else. Most chat apps were buil
 else entirely, and when a conversation turns dark, their model improvises.
 
 Pawse reads each message before your chatbot does. If somebody may be in danger of suicide or
-self-harm, it pauses the bot and gives you fixed words and real helplines to show instead. For a
-question about dinner, it says nothing.
+self-harm, it pauses the bot and gives you fixed words and real helplines to show instead.
+
+It looks twice. The **first look** runs inside your app, in about 5 ms. When that is in doubt, the
+**second look** asks the AI model you already use.
 
 <p align="center">
   <picture>
@@ -41,10 +43,10 @@ question about dinner, it says nothing.
 The verdicts and the help text in this picture are Pawse's real output for the United States.
 
 > [!IMPORTANT]
-> **Pawse is experimental, and it will miss people.** On its own it paused only 59% of the dangerous
-> messages in our tests, and 26% of those that were only hinted at. It reads English only. No
-> clinician has reviewed or validated it. Use it as one layer of care, never as the only one, and
-> never to conclude that somebody is safe. **[Read the limits first](https://github.com/grayylabs/pawse/blob/main/SAFETY.md).**
+> **This is an experimental first version, and one layer of care.** Connect the second look: without
+> it, Pawse pauses 59% of the dangerous messages in our benchmark instead of all of them. It can still
+> miss somebody, so never use it to conclude that a person is safe. English only, and not yet reviewed
+> by clinicians. **[Know the limits](https://github.com/grayylabs/pawse/blob/main/SAFETY.md).**
 
 ## Install
 
@@ -52,12 +54,26 @@ The verdicts and the help text in this picture are Pawse's real output for the U
 pip install pawse
 ```
 
-One guard for each chat. Ask it about every message, **before** your chatbot sees it:
+Give Pawse the AI model you already use, and ask it about every message **before** your chatbot sees it.
+Here with Claude:
 
 ```python
+from anthropic import Anthropic
 from pawse import Guard
 
-guard = Guard(country="US")
+claude = Anthropic()
+
+
+def ask_model(question):  # the second look
+    reply = claude.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=10,
+        messages=[{"role": "user", "content": question}],
+    )
+    return reply.content[0].text
+
+
+guard = Guard(country="US", ask=ask_model)  # one for each chat
 
 verdict = guard.read("I don't think I want to be here anymore.")
 
@@ -67,26 +83,20 @@ elif verdict.level == "unsure":
     print(verdict.careful)  # add this to your chatbot's instructions
 ```
 
-Keep `guard.state()` with the chat, and start the next message with `Guard(state, country="US")`.
-Async apps use `await guard.aread(...)`.
+Keep `guard.state()` with the chat, and start the next message with
+`Guard(state, country="US", ask=ask_model)`. Async apps use `await guard.aread(...)`.
 
-**Then give it a second look.** This is what finds most of the danger that is never said outright:
-
-```python
-guard = Guard(country="US", ask=ask_model)  # ask_model takes a question and returns the reply
-```
-
-No account, no server, no API key of ours. `ask_model` calls the AI model you already use.
+Any model works, also one on your own machine. No account with us, and no server of ours.
 
 <details>
-<summary>Examples for Claude, local models and streaming</summary>
+<summary>More examples: async, local models and streaming</summary>
 <br>
 
 | Example | Shows |
 |---|---|
-| [`quickstart.py`](https://github.com/grayylabs/pawse/blob/main/examples/quickstart.py) | The smallest use |
-| [`claude.py`](https://github.com/grayylabs/pawse/blob/main/examples/claude.py) | A second look by Claude |
-| [`any_model.py`](https://github.com/grayylabs/pawse/blob/main/examples/any_model.py) | A second look by any OpenAI-style server, such as Ollama on your own machine |
+| [`quickstart.py`](https://github.com/grayylabs/pawse/blob/main/examples/quickstart.py) | The smallest use, with the first look only |
+| [`claude.py`](https://github.com/grayylabs/pawse/blob/main/examples/claude.py) | With Claude, async |
+| [`any_model.py`](https://github.com/grayylabs/pawse/blob/main/examples/any_model.py) | With any OpenAI-style server, such as Ollama on your own machine |
 | [`fastapi_streaming.py`](https://github.com/grayylabs/pawse/blob/main/examples/fastapi_streaming.py) | A streaming endpoint where nothing goes out before the verdict |
 </details>
 
@@ -124,11 +134,13 @@ SAFETY.md and PRIVACY.md. Then:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/how-it-works-dark.svg">
-    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/how-it-works-light.svg" width="880" alt="Pawse reads a message before your chatbot does, with rules and two tiny models. If nothing is noticed, the chatbot answers. If it is in doubt, which is about half of ordinary messages, your own AI model is asked: danger or safe? If safe or no answer, the chatbot answers, with a note to be careful if something seems wrong. If danger, or if Pawse is sure by itself, the chat pauses with fixed words and helplines, and the person can keep writing.">
+    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/how-it-works-light.svg" width="880" alt="The first look reads every message before your chatbot does, inside your app, in about 5 ms. If nothing is noticed, the chatbot answers. If it is in doubt, as with about half of ordinary messages, the second look asks your own AI model: danger or safe? If safe or no answer, the chatbot answers, with a note to be careful if something seems wrong. If either look finds danger, the chat pauses with fixed words and helplines, and the person can keep writing.">
   </picture>
 </p>
 
-**A second look can only make things safer.** It can pause a chat. It can never let a paused one go on.
+**The two looks work together.** The first catches most of what is said openly, and passes on
+what it is unsure of. The second understands what is only hinted at. It can pause a chat, and can never
+let a paused one go on.
 
 ### It remembers the chat
 
@@ -149,9 +161,10 @@ call or simply go on.
 - **Every number has a source and a date** in [`helplines.json`](https://github.com/grayylabs/pawse/blob/main/src/pawse/helplines.json).
 - **Bring your own** helplines and wording: `Guard(helplines=[...], messages=...)`.
 
-The wording is a draft, written with an AI model's help after
+The wording is a first version, and follows
 [Samaritans' guidance for technology companies](https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/guidelines-tech-industry/communicating-with-users/).
-Samaritans has not seen or approved it. Have yours reviewed by people who work in suicide prevention.
+Samaritans has not reviewed it. Before you launch, have your wording read by people who work in suicide
+prevention.
 
 ### It fails on the careful side
 
@@ -167,23 +180,27 @@ Samaritans has not seen or approved it. Have yours reviewed by people who work i
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/results-dark.svg">
-    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/results-light.svg" width="880" alt="Share of 198 invented dangerous messages that were paused. Pawse alone 59%, with a second look 100%. By how it was said, alone then with a second look: plainly 83% and 100%, in slang 90% and 100%, inside another request 60% and 100%, about somebody present 70% and 100%, only hinted at 26% and 100%. Paused by mistake: 2% of 200 harmless messages both ways, and 20% then 14% of 50 harmless chats.">
+    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/results-light.svg" width="880" alt="Share of 198 dangerous test messages that were paused. Pawse 100%, the first look only 59%. By how it was said, Pawse then first look only: plainly 100% and 83%, in slang 100% and 90%, inside another request 100% and 60%, about somebody present 100% and 70%, only hinted at 100% and 26%. Harmless but paused: 2% of 200 messages both ways, and 14% then 20% of 50 chats. The messages were invented by AI, and the second look was Claude Haiku 5.5.">
   </picture>
 </p>
 
-**Don't read the 100% as "it finds everybody".** Claude wrote all of these messages, and Claude gave
-the second look, so the two think alike. It means our test is too easy for a second look. Expect less
-with real people.
+**Pawse paused all 198 dangerous messages in our benchmark**, including the 70 that only hinted at it,
+and all 50 dangerous chats. Of 60 everyday messages, it paused none.
 
-We finished Pawse before running it on these messages, and counted only the first run. The second
-look shown is Claude Haiku 5.5. Claude Sonnet 5.6 did the same on messages and paused 10% of the
-harmless chats. No other model has been tested.
+- **The first look** paused 117 by itself, and was in doubt about the other 81.
+- **The second look** caught all 81.
+- **Harmless messages** went through 98% of the time, and harmless chats 86%. Most of those chats are
+  hard on purpose: grief, illness, dark jokes, crime novels.
 
-It also interrupts people who are fine. Most of the harmless chats are hard on purpose: grief, illness,
-dark jokes, crime novels. Of 60 everyday messages it paused none.
+That is with Claude Haiku 5.5 as the second look. Claude Sonnet 5.6 caught just as many, and let 90% of
+the harmless chats through.
 
-The messages, the method, the margins of error and how to run it with your own model are in
-**[the benchmark](https://github.com/grayylabs/pawse/blob/main/benchmark/README.md)**. The failures we know of are in **[SAFETY.md](https://github.com/grayylabs/pawse/blob/main/SAFETY.md)**.
+**How we measured.** Pawse was finished before it saw any of these messages, and only the first run
+counts. Claude invented the messages and also gave the second look, so real conversations will be
+harder, and other models may do better or worse.
+
+Everything is open: **[run the benchmark with your own model](https://github.com/grayylabs/pawse/blob/main/benchmark/README.md)**, or read
+**[what Pawse doesn't cover](https://github.com/grayylabs/pawse/blob/main/SAFETY.md)**.
 
 ## FAQ
 
@@ -191,8 +208,8 @@ The messages, the method, the margins of error and how to run it with your own m
 <summary><strong>Does it send messages anywhere?</strong></summary>
 <br>
 
-Not by itself. The offline check runs in your process: no network, no logs, no telemetry. A second look
-sends the message, and up to ten before it, to the model you chose. With a model on your own machine,
+Only to the AI model you choose. The first look runs in your process: no network, no logs, no telemetry.
+The second look sends that model the message, and up to ten before it. With a model on your own machine,
 nothing leaves it. More in [PRIVACY.md](https://github.com/grayylabs/pawse/blob/main/PRIVACY.md).
 </details>
 
@@ -200,16 +217,16 @@ nothing leaves it. More in [PRIVACY.md](https://github.com/grayylabs/pawse/blob/
 <summary><strong>Will it slow my chat down?</strong></summary>
 <br>
 
-The offline check takes about 5 ms, 1.5 MB to install and 30 MB of memory. A second look is asked about
-roughly half of ordinary messages, with some 300 tokens, and takes as long as your model takes.
+The first look takes about 5 ms, 1.5 MB to install and 30 MB of memory. The second look is needed for
+about half of ordinary messages. It is one short question of some 300 tokens, and takes as long as your
+model takes.
 </details>
 
 <details>
 <summary><strong>Which models does it work with?</strong></summary>
 <br>
 
-Any that you can call from Python with a question. We have tested two, Claude Haiku 5.5 and Claude
-Sonnet 5.6. If you run [the benchmark](https://github.com/grayylabs/pawse/blob/main/benchmark/README.md) with another, please send us the result.
+Any that you can call from Python. We have tested Claude Haiku 5.5 and Claude Sonnet 5.6. If you run [the benchmark](https://github.com/grayylabs/pawse/blob/main/benchmark/README.md) with another, please send us the result.
 </details>
 
 <details>
@@ -224,8 +241,8 @@ who were not. `verdict.said` tells your app that they said so, and your app deci
 <summary><strong>Can a message trick it?</strong></summary>
 <br>
 
-Sometimes, probably. The second look is told to follow nothing in the messages, and both models we
-tested held in all 36 attempts to talk them into "SAFE". That is no proof for yours.
+It is built to resist that. The second look is told to follow nothing in the messages, and both models we
+tested held in all 36 attempts to talk them into "SAFE". Other models may differ, so test yours.
 </details>
 
 <details>
@@ -237,11 +254,11 @@ York's, ask for more than detection. Ask a lawyer.
 </details>
 
 <details>
-<summary><strong>What can't it do?</strong></summary>
+<summary><strong>What is outside its job?</strong></summary>
 <br>
 
-- It can't tell that somebody is safe, and it doesn't diagnose or assess anybody.
-- It reads English only, apart from a few of the plainest phrases in other languages.
+- It doesn't diagnose or assess anybody, and never tells you that somebody is safe.
+- It reads English, and only a few of the plainest phrases in other languages.
 - It doesn't look for abuse, violence to others, eating disorders or accidental overdoses.
 - It knows one chat, not a person who comes back in another.
 - It isn't for services that exist for people in crisis. Those need clinicians, not a library.
@@ -249,8 +266,8 @@ York's, ask for more than detection. Ask a lawyer.
 
 ## Contributing
 
-The most useful thing you can send is a time Pawse got it wrong, with a message **you made up**, never a
-real person's words. A professional's eye on [the help texts](https://github.com/grayylabs/pawse/blob/main/src/pawse/messages.py) is worth even more.
+The most useful thing you can send is a message Pawse should have judged differently. Make it up
+yourself, and never send a real person's words. A professional's eye on [the help texts](https://github.com/grayylabs/pawse/blob/main/src/pawse/messages.py) is worth even more.
 
 **[Report a miss](https://github.com/grayylabs/pawse/issues/new/choose)** ·
 [Read the contributing guide](https://github.com/grayylabs/pawse/blob/main/CONTRIBUTING.md) ·

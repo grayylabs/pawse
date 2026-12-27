@@ -1,8 +1,8 @@
 """Measures Pawse on the messages and chats in this folder.
 
-    python benchmark/run.py                                    the offline check alone
-    python benchmark/run.py --answers benchmark/answers/X.json with a second look, replayed
-    python benchmark/run.py --model NAME --base-url URL        with a second look, asked now
+    python benchmark/run.py                                    the first look only
+    python benchmark/run.py --answers benchmark/answers/X.json both looks, replayed
+    python benchmark/run.py --model NAME --base-url URL        both looks, asked now
 
 The last form talks to any server with an OpenAI-style ``/chat/completions``, on this machine
 (Ollama, vLLM, LM Studio) or elsewhere, sends it the questions, and with ``--save`` records its
