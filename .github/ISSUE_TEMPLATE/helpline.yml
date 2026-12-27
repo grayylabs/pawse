@@ -1,0 +1,12 @@
+name: A helpline is missing, or has changed
+description: For a wrong or dead number, use "Report a vulnerability" in the Security tab instead
+body:
+  - type: input
+    attributes: { label: Country and service }
+    validations: { required: true }
+  - type: input
+    attributes: { label: The service's own page or a government's, description: Where the number and hours can be read }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Number, text, web, hours }
+    validations: { required: true }

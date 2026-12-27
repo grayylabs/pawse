@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pawse"
+version = "0.1.0"
+description = "Stops a chatbot, and shows help, when somebody may be in danger. Experimental."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.11"
+authors = [{ name = "Grayy" }]
+keywords = ["chatbot", "safety", "guardrail", "crisis", "self-harm", "suicide prevention"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://labs.grayy.io"
+Repository = "https://github.com/grayylabs/pawse"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+training = ["numpy>=2", "scipy>=1.14"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pawse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "training", "benchmark", "examples", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["RUF001", "RUF002", "RUF003", "S101", "S105", "S311", "SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"training/*" = ["S"]
+"benchmark/*" = ["S"]
+"examples/*" = ["S"]
+"tools/*" = ["S"]
+
+[tool.mypy]
+files = ["src/pawse"]
+strict = true

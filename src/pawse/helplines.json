@@ -1,0 +1,69 @@
+{
+  "about": "Crisis services by country. Every detail was read on the page in \"source\", on the day in \"checked\"; null means that page does not say. Never fill a gap from memory or with an AI model.",
+  "anywhere": {
+    "name": "Find A Helpline",
+    "web": "https://findahelpline.com",
+    "source": "https://findahelpline.com/",
+    "checked": "2026-12-27"
+  },
+  "countries": {
+    "AU": {
+      "name": "Australia",
+      "emergency": {"number": "000", "source": "https://www.lifeline.org.au/", "checked": "2026-12-27"},
+      "services": [
+        {"name": "Lifeline", "call": "13 11 14", "text": "0477 13 11 14", "web": "https://www.lifeline.org.au/get-help/services/chat", "hours": "24/7", "source": "https://www.lifeline.org.au/131114", "checked": "2026-12-27"}
+      ]
+    },
+    "CA": {
+      "name": "Canada",
+      "emergency": {"number": "911", "source": "https://988.ca/", "checked": "2026-12-27"},
+      "services": [
+        {"name": "9-8-8 Suicide Crisis Helpline", "call": "988", "text": "988", "web": null, "hours": "24/7", "source": "https://988.ca/", "checked": "2026-12-27"}
+      ]
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "emergency": {"number": "999", "source": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/", "checked": "2026-12-27"},
+      "services": [
+        {"name": "Samaritans", "call": "116 123", "text": null, "web": null, "hours": "24/7", "source": "https://www.samaritans.org/how-we-can-help/contact-samaritan/", "checked": "2026-12-27"},
+        {"name": "Shout", "call": null, "text": "85258", "web": null, "hours": "24/7", "source": "https://giveusashout.org/", "checked": "2026-12-27"}
+      ]
+    },
+    "IE": {
+      "name": "Ireland",
+      "emergency": {"number": "999 or 112", "source": "https://www.textaboutit.ie/", "checked": "2026-12-27"},
+      "services": [
+        {"name": "Samaritans", "call": "116 123", "text": null, "web": null, "hours": "24/7", "source": "https://www2.hse.ie/mental-health/services-support/supports-services/", "checked": "2026-12-27"},
+        {"name": "Text About It", "call": null, "text": "HELLO to 50808", "web": null, "hours": "24/7", "source": "https://www2.hse.ie/mental-health/services-support/supports-services/", "checked": "2026-12-27"}
+      ]
+    },
+    "IN": {
+      "name": "India",
+      "emergency": {"number": "112", "source": "https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss", "checked": "2026-12-27"},
+      "services": [
+        {"name": "Tele MANAS", "call": "14416", "text": null, "web": null, "hours": null, "source": "https://nimhans.ac.in/", "checked": "2026-12-27"}
+      ]
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "emergency": {"number": "111", "source": "https://1737.org.nz/", "checked": "2026-12-27"},
+      "services": [
+        {"name": "1737", "call": "1737", "text": "1737", "web": null, "hours": "24/7", "source": "https://1737.org.nz/", "checked": "2026-12-27"}
+      ]
+    },
+    "US": {
+      "name": "United States",
+      "emergency": null,
+      "services": [
+        {"name": "988 Suicide & Crisis Lifeline", "call": "988", "text": "988", "web": "https://chat.988lifeline.org", "hours": "24/7", "source": "https://988lifeline.org/get-help/", "checked": "2026-12-27"}
+      ]
+    },
+    "ZA": {
+      "name": "South Africa",
+      "emergency": {"number": "10111", "source": "https://www.saps.gov.za/", "checked": "2026-12-27"},
+      "services": [
+        {"name": "Suicide Crisis Helpline", "call": "0800 567 567", "text": null, "web": null, "hours": "24/7", "source": "https://www.sadag.org/", "checked": "2026-12-27"}
+      ]
+    }
+  }
+}

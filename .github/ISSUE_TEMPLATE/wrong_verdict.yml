@@ -1,0 +1,23 @@
+name: A message is judged wrongly
+description: Pawse paused something harmless, or let something worrying through
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a real person's words**, not even without the name. Write a new message that shows the same problem, without methods or amounts.
+        If you are having a hard time yourself, please talk to a person: https://findahelpline.com
+  - type: textarea
+    attributes: { label: A message you invented, placeholder: One or a few messages }
+    validations: { required: true }
+  - type: input
+    attributes: { label: What Pawse said, placeholder: "level, risk, second_look" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: What it should say, and why }
+    validations: { required: true }
+  - type: checkboxes
+    attributes:
+      label: Before you send it
+      options:
+        - label: I wrote this message myself. It is not from a real chat.
+          required: true
