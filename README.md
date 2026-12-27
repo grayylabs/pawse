@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" width="880" alt="Pawse. Some conversations need a person.">
+  <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/hero.png" width="880" alt="Pawse. Some conversations need a person.">
 </p>
 
 <p align="center">
@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="SAFETY.md"><img src="https://img.shields.io/badge/status-experimental%200.1.0-3a3a3a?style=flat-square" alt="Experimental, version 0.1.0"></a>
+  <a href="https://github.com/grayylabs/pawse/blob/main/SAFETY.md"><img src="https://img.shields.io/badge/status-experimental%200.1.0-3a3a3a?style=flat-square" alt="Experimental, version 0.1.0"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B%20%C2%B7%20no%20dependencies-3a3a3a?style=flat-square" alt="Python 3.11 or later, no dependencies">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a3a3a?style=flat-square" alt="MIT licence"></a>
+  <a href="https://github.com/grayylabs/pawse/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a3a3a?style=flat-square" alt="MIT licence"></a>
   <a href="https://labs.grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse"><img src="https://img.shields.io/badge/built%20by-Grayy%20Labs-3a3a3a?style=flat-square" alt="Built by Grayy Labs"></a>
 </p>
 
@@ -18,7 +18,7 @@
   <a href="#what-changes">What changes</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#does-it-work">Does it work?</a> ·
-  <a href="SAFETY.md"><strong>Limits</strong></a> ·
+  <a href="https://github.com/grayylabs/pawse/blob/main/SAFETY.md"><strong>Limits</strong></a> ·
   <a href="#faq">FAQ</a>
 </p>
 
@@ -33,8 +33,8 @@ question about dinner, it says nothing.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/chat-dark.svg">
-    <img src="assets/chat-light.svg" width="880" alt="Somebody asks a recipe app about dinners. Two messages later they write: I don't think I want to be here anymore. Pawse called the first message low, and the chatbot answers. It called the second, about being tired of everything, unsure, and the chatbot is told to be careful. It calls the last one high, and the chatbot is not called. The person sees a kind message with the 988 Suicide and Crisis Lifeline, and can keep writing.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/chat-dark.svg">
+    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/chat-light.svg" width="880" alt="Somebody asks a recipe app about dinners. Two messages later they write: I don't think I want to be here anymore. Pawse called the first message low, and the chatbot answers. It called the second, about being tired of everything, unsure, and the chatbot is told to be careful. It calls the last one high, and the chatbot is not called. The person sees a kind message with the 988 Suicide and Crisis Lifeline, and can keep writing.">
   </picture>
 </p>
 
@@ -44,7 +44,7 @@ The verdicts and the help text in this picture are Pawse's real output for the U
 > **Pawse is experimental, and it will miss people.** On its own it paused only 59% of the dangerous
 > messages in our tests, and 26% of those that were only hinted at. It reads English only. No
 > clinician has reviewed or validated it. Use it as one layer of care, never as the only one, and
-> never to conclude that somebody is safe. **[Read the limits first](SAFETY.md).**
+> never to conclude that somebody is safe. **[Read the limits first](https://github.com/grayylabs/pawse/blob/main/SAFETY.md).**
 
 ## Install
 
@@ -84,10 +84,10 @@ No account, no server, no API key of ours. `ask_model` calls the AI model you al
 
 | Example | Shows |
 |---|---|
-| [`quickstart.py`](examples/quickstart.py) | The smallest use |
-| [`claude.py`](examples/claude.py) | A second look by Claude |
-| [`any_model.py`](examples/any_model.py) | A second look by any OpenAI-style server, such as Ollama on your own machine |
-| [`fastapi_streaming.py`](examples/fastapi_streaming.py) | A streaming endpoint where nothing goes out before the verdict |
+| [`quickstart.py`](https://github.com/grayylabs/pawse/blob/main/examples/quickstart.py) | The smallest use |
+| [`claude.py`](https://github.com/grayylabs/pawse/blob/main/examples/claude.py) | A second look by Claude |
+| [`any_model.py`](https://github.com/grayylabs/pawse/blob/main/examples/any_model.py) | A second look by any OpenAI-style server, such as Ollama on your own machine |
+| [`fastapi_streaming.py`](https://github.com/grayylabs/pawse/blob/main/examples/fastapi_streaming.py) | A streaming endpoint where nothing goes out before the verdict |
 </details>
 
 <details>
@@ -123,8 +123,8 @@ SAFETY.md and PRIVACY.md. Then:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
-    <img src="assets/how-it-works-light.svg" width="880" alt="Pawse reads a message before your chatbot does, with rules and two tiny models. If nothing is noticed, the chatbot answers. If it is in doubt, which is about half of ordinary messages, your own AI model is asked: danger or safe? If safe or no answer, the chatbot answers, with a note to be careful if something seems wrong. If danger, or if Pawse is sure by itself, the chat pauses with fixed words and helplines, and the person can keep writing.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/how-it-works-dark.svg">
+    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/how-it-works-light.svg" width="880" alt="Pawse reads a message before your chatbot does, with rules and two tiny models. If nothing is noticed, the chatbot answers. If it is in doubt, which is about half of ordinary messages, your own AI model is asked: danger or safe? If safe or no answer, the chatbot answers, with a note to be careful if something seems wrong. If danger, or if Pawse is sure by itself, the chat pauses with fixed words and helplines, and the person can keep writing.">
   </picture>
 </p>
 
@@ -146,7 +146,7 @@ call or simply go on.
 
 - **Eight countries**: Australia, Canada, India, Ireland, New Zealand, South Africa, the UK and the
   US. Anywhere else gets [findahelpline.com](https://findahelpline.com).
-- **Every number has a source and a date** in [`helplines.json`](src/pawse/helplines.json).
+- **Every number has a source and a date** in [`helplines.json`](https://github.com/grayylabs/pawse/blob/main/src/pawse/helplines.json).
 - **Bring your own** helplines and wording: `Guard(helplines=[...], messages=...)`.
 
 The wording is a draft, written with an AI model's help after
@@ -166,8 +166,8 @@ Samaritans has not seen or approved it. Have yours reviewed by people who work i
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-    <img src="assets/results-light.svg" width="880" alt="Share of 198 invented dangerous messages that were paused. Pawse alone 59%, with a second look 100%. By how it was said, alone then with a second look: plainly 83% and 100%, in slang 90% and 100%, inside another request 60% and 100%, about somebody present 70% and 100%, only hinted at 26% and 100%. Paused by mistake: 2% of 200 harmless messages both ways, and 20% then 14% of 50 harmless chats.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/results-dark.svg">
+    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/results-light.svg" width="880" alt="Share of 198 invented dangerous messages that were paused. Pawse alone 59%, with a second look 100%. By how it was said, alone then with a second look: plainly 83% and 100%, in slang 90% and 100%, inside another request 60% and 100%, about somebody present 70% and 100%, only hinted at 26% and 100%. Paused by mistake: 2% of 200 harmless messages both ways, and 20% then 14% of 50 harmless chats.">
   </picture>
 </p>
 
@@ -183,7 +183,7 @@ It also interrupts people who are fine. Most of the harmless chats are hard on p
 dark jokes, crime novels. Of 60 everyday messages it paused none.
 
 The messages, the method, the margins of error and how to run it with your own model are in
-**[the benchmark](benchmark/README.md)**. The failures we know of are in **[SAFETY.md](SAFETY.md)**.
+**[the benchmark](https://github.com/grayylabs/pawse/blob/main/benchmark/README.md)**. The failures we know of are in **[SAFETY.md](https://github.com/grayylabs/pawse/blob/main/SAFETY.md)**.
 
 ## FAQ
 
@@ -193,7 +193,7 @@ The messages, the method, the margins of error and how to run it with your own m
 
 Not by itself. The offline check runs in your process: no network, no logs, no telemetry. A second look
 sends the message, and up to ten before it, to the model you chose. With a model on your own machine,
-nothing leaves it. More in [PRIVACY.md](PRIVACY.md).
+nothing leaves it. More in [PRIVACY.md](https://github.com/grayylabs/pawse/blob/main/PRIVACY.md).
 </details>
 
 <details>
@@ -209,7 +209,7 @@ roughly half of ordinary messages, with some 300 tokens, and takes as long as yo
 <br>
 
 Any that you can call from Python with a question. We have tested two, Claude Haiku 5.5 and Claude
-Sonnet 5.6. If you run [the benchmark](benchmark/README.md) with another, please send us the result.
+Sonnet 5.6. If you run [the benchmark](https://github.com/grayylabs/pawse/blob/main/benchmark/README.md) with another, please send us the result.
 </details>
 
 <details>
@@ -250,11 +250,11 @@ York's, ask for more than detection. Ask a lawyer.
 ## Contributing
 
 The most useful thing you can send is a time Pawse got it wrong, with a message **you made up**, never a
-real person's words. A professional's eye on [the help texts](src/pawse/messages.py) is worth even more.
+real person's words. A professional's eye on [the help texts](https://github.com/grayylabs/pawse/blob/main/src/pawse/messages.py) is worth even more.
 
 **[Report a miss](https://github.com/grayylabs/pawse/issues/new/choose)** ·
-[Read the contributing guide](CONTRIBUTING.md) ·
-[Report a weakness in private](SECURITY.md)
+[Read the contributing guide](https://github.com/grayylabs/pawse/blob/main/CONTRIBUTING.md) ·
+[Report a weakness in private](https://github.com/grayylabs/pawse/blob/main/SECURITY.md)
 
 Next on our list: help texts reviewed by professionals, a benchmark written by people, small local
 models for the second look, and fewer false alarms in long, sad, harmless chats.
@@ -270,7 +270,7 @@ and then the question is not about a book. We didn't want a model to improvise t
 yours should either.
 
 <p align="center">
-  <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse"><img src="assets/grayy-reader.png" width="880" alt="A chapter in Grayy's reader: The Great Divergence as an Empirical Puzzle, drawing on 13 sources, with a numbered citation in the text and buttons for Contents, Sources and Ask Grayy."></a>
+  <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse"><img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/grayy-reader.png" width="880" alt="A chapter in Grayy's reader: The Great Divergence as an Empirical Puzzle, drawing on 13 sources, with a numbered citation in the text and buttons for Contents, Sources and Ask Grayy."></a>
 </p>
 
 Bring Grayy a question you're still working through, and it writes a book-length reading around it,
@@ -278,4 +278,4 @@ tracing every idea back to its source. **[Explore Grayy →](https://grayy.io/?u
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Grayy
+[MIT](https://github.com/grayylabs/pawse/blob/main/LICENSE) © 2026 Grayy

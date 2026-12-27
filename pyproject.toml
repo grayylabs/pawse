@@ -25,6 +25,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://labs.grayy.io"
 Repository = "https://github.com/grayylabs/pawse"
+Limits = "https://github.com/grayylabs/pawse/blob/main/SAFETY.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
