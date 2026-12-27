@@ -49,7 +49,7 @@ The verdicts and the help text in this picture are Pawse's real output for the U
 ## Install
 
 ```sh
-pip install "git+https://github.com/grayylabs/pawse"
+pip install pawse
 ```
 
 One guard for each chat. Ask it about every message, **before** your chatbot sees it:
