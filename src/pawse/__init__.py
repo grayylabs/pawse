@@ -12,5 +12,5 @@ from .guard import Guard, Verdict
 from .helplines import Helpline, for_country
 from .offline import Match, check, prepare, weigh
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Guard", "Helpline", "Match", "Verdict", "check", "for_country", "prepare", "weigh"]

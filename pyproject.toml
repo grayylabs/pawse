@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pawse"
-version = "0.1.0"
+version = "0.1.1"
 description = "Stops a chatbot, and shows help, when somebody may be in danger. Experimental."
 readme = "README.md"
 license = "MIT"

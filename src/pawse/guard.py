@@ -8,8 +8,9 @@
         instructions += verdict.careful
     state = guard.state()                    # keep it for the next message
 
-``ask`` takes a question and returns an AI model's reply. It is optional, and what makes Pawse find
-danger that is never said outright; without it a good part goes unnoticed (SAFETY.md has numbers).
+``ask`` takes a question and returns an AI model's reply. This is the second look, which finds
+danger that is never said outright. Connect it: without it, only the first look is at work
+(SAFETY.md has numbers).
 
 What the guard remembers:
 

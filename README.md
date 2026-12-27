@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/grayylabs/pawse/blob/main/SAFETY.md"><img src="https://img.shields.io/badge/status-experimental%200.1.0-3a3a3a?style=flat-square" alt="Experimental, version 0.1.0"></a>
+  <a href="https://github.com/grayylabs/pawse/blob/main/SAFETY.md"><img src="https://img.shields.io/badge/status-experimental%200.1.1-3a3a3a?style=flat-square" alt="Experimental, version 0.1.1"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B%20%C2%B7%20no%20dependencies-3a3a3a?style=flat-square" alt="Python 3.11 or later, no dependencies">
   <a href="https://github.com/grayylabs/pawse/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a3a3a?style=flat-square" alt="MIT licence"></a>
   <a href="https://labs.grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse"><img src="https://img.shields.io/badge/built%20by-Grayy%20Labs-3a3a3a?style=flat-square" alt="Built by Grayy Labs"></a>
