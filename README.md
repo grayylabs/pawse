@@ -282,16 +282,17 @@ models for the second look, and fewer false alarms in long, sad, harmless chats.
 ## Why we built it
 
 Pawse began as the crisis check inside [Grayy](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse),
-an AI-native reading platform. People come to it with questions they are still working through, and now
-and then the question is not about a book. We didn't want a model to improvise then, and we don't think
-yours should either.
+a reading platform for questions that aren't black and white. People come to it with questions they are
+still working through, and now and then the question is not about a book. We didn't want a model to
+improvise then, and we don't think yours should either.
 
 <p align="center">
   <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse"><img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/grayy-reader.png" width="880" alt="A chapter in Grayy's reader: The Great Divergence as an Empirical Puzzle, drawing on 13 sources, with a numbered citation in the text and buttons for Contents, Sources and Ask Grayy."></a>
 </p>
 
-Bring Grayy a question you're still working through, and it writes a book-length reading around it,
-tracing every idea back to its source. **[Explore Grayy →](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse)**
+Bring Grayy a question, a problem, or something you're curious about. It draws together thinking from
+books, research and case studies into one clear read, starting from what you already know. It's written
+with AI, from sources you can check. **[Explore Grayy →](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse)**
 
 ## Licence
 

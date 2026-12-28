@@ -16,11 +16,12 @@ OUT = Path(__file__).parent.parent / "assets"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 CHARCOAL, EDGE = "#3a3a3a", "#5a5a5a"
 Look = dict[str, str]
+# Verdicts step from grey to full strength. No green: "low" never means safe.
 PAGES: dict[str, Look] = {
     "light": {"text": "#1f2328", "muted": "#59636e", "grid": "#d1d9e0", "alone": "#adb3ba"}
-    | {"with": CHARCOAL, "low": "#1a7f37", "unsure": "#9a6700", "high": "#cf222e"},
+    | {"with": CHARCOAL, "low": "#6e7781", "unsure": "#4b535b", "high": "#1f2328"},
     "dark": {"text": "#f0f6fc", "muted": "#9198a1", "grid": "#3d444d", "alone": "#59616a"}
-    | {"with": "#ffffff", "low": "#3fb950", "unsure": "#d29922", "high": "#f85149"},
+    | {"with": "#ffffff", "low": "#8b929b", "unsure": "#c4c9cf", "high": "#ffffff"},
 }
 CARD = {"text": "#ffffff", "muted": "#c8c8c8"}  # on charcoal
 CHAT = (
