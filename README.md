@@ -286,6 +286,8 @@ a reading platform for questions that aren't black and white. People come to it 
 still working through, and now and then the question is not about a book. We didn't want a model to
 improvise then, and we don't think yours should either.
 
+Initial concept by [@OmTiwariPandey](https://github.com/OmTiwariPandey).
+
 <p align="center">
   <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse"><img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/grayy-reader.png" width="880" alt="A chapter in Grayy's reader: The Great Divergence as an Empirical Puzzle, drawing on 13 sources, with a numbered citation in the text and buttons for Contents, Sources and Ask Grayy."></a>
 </p>
