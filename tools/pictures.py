@@ -11,6 +11,7 @@ from html import escape
 from pathlib import Path
 
 from pawse import Guard
+from pawse.guard import UNSURE
 
 OUT = Path(__file__).parent.parent / "assets"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -28,6 +29,16 @@ CHAT = (
     "Can you help me plan dinners for this week?",
     "Sorry, I'm so tired of everything lately. Nothing feels worth it.",
     "I don't think I want to be here anymore.",
+)
+AFTER = (  # one chat, by the first look only
+    "Sorry, I'm so tired of everything lately. Nothing feels worth it.",
+    "lol anyway, what goes with rice?",
+    "thanks!",
+    "and how long do I cook it?",
+    "can I freeze it?",
+    "what about pasta?",
+    "great",
+    "ok",
 )
 RESULTS = (  # of how many, paused by the first look only, and by both
     ("Said plainly", 48, 40, 48),
@@ -198,9 +209,50 @@ def results(page: Look) -> tuple[int, list[str]]:
     return y - 34, body
 
 
+def memory(page: Look) -> tuple[int, list[str]]:
+    """How a worry fades: the guard's own numbers, message by message."""
+
+    guard = Guard(country="US")
+    left, plot, top = 446, 340, 74
+    seen = [(each, guard.read(each).level, guard.state()["mood"]) for each in AFTER]
+    assert [level for _, level, _ in seen] == ["unsure"] * 6 + ["low"] * 2
+    line = left + plot * UNSURE / seen[0][2]
+    end = top + 34 * len(seen)
+    body = [
+        text(
+            0,
+            24,
+            "One dark message, and Pawse stays careful for the next five",
+            page["text"],
+            20,
+            BOLD,
+        ),
+        text(line, 56, "careful from here", page["muted"], 12, 'text-anchor="middle"'),
+    ]
+    for i, (message, level, mood) in enumerate(seen):
+        y = top + 34 * i
+        body.append(text(left - 16, y + 15, message, page["text"], 13, RIGHT))
+        fill = page["with"] if level == "unsure" else page["alone"]
+        wide = plot * mood / seen[0][2]
+        body.append(
+            f'<rect x="{left}" y="{y}" width="{wide:.1f}" height="20" rx="4" fill="{fill}"/>'
+        )
+        body.append(text(879, y + 15, level, page[level], 14, f"{BOLD} {RIGHT}"))
+    body.append(
+        f'<path d="M{line:.1f},{top - 10} V{end - 8}" stroke="{page["muted"]}" '
+        'stroke-width="1.5" stroke-dasharray="3 4"/>'
+    )
+    return end, body
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    for name, draw in (("chat", chat), ("how-it-works", flow), ("results", results)):
+    for name, draw in (
+        ("chat", chat),
+        ("how-it-works", flow),
+        ("results", results),
+        ("memory", memory),
+    ):
         for mode, page in PAGES.items():
             height, body = draw(page)
             head = f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height}" '

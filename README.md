@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="#somebody-asks-about-dinner">The idea</a> ·
   <a href="#install">Install</a> ·
   <a href="#what-changes">What changes</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -23,6 +24,10 @@
 </p>
 
 ---
+
+## Somebody asks about dinner
+
+Two messages later, it isn't about dinner any more.
 
 People tell chatbots things they have told nobody else. Most chat apps were built for something
 else entirely, and when a conversation turns dark, their model improvises.
@@ -145,10 +150,19 @@ let a paused one go on.
 ### It remembers the chat
 
 - **Worries add up.** Several troubling messages can pause a chat that no single one would.
-- **They fade slowly.** After a dark message, a "lol anyway" leaves the chat on `unsure`.
+- **They fade slowly.** After a dark message, a "lol anyway" leaves the chat on `unsure`, as below.
 - **Paused stays paused.** No message can undo it, only your app: `guard.resume()` when you have
   reason to think it was a mistake. For ten messages after that, Pawse asks about everything and
   pauses sooner.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/memory-dark.svg">
+    <img src="https://raw.githubusercontent.com/grayylabs/pawse/main/assets/memory-light.svg" width="880" alt="One chat of eight messages, and how worried Pawse is after each. The first, Sorry, I'm so tired of everything lately, nothing feels worth it, is unsure. The next five are about rice and pasta, and stay unsure while the worry fades. The last two, great and ok, are low.">
+  </picture>
+</p>
+
+These are the first look's own numbers for one chat. The subject changed at once. Pawse took longer.
 
 ### It never improvises
 
@@ -295,6 +309,11 @@ Initial concept by [@OmTiwariPandey](https://github.com/OmTiwariPandey).
 Bring Grayy a question, a problem, or something you're curious about. It draws together thinking from
 books, research and case studies into one clear read, starting from what you already know. It's written
 with AI, from sources you can check. **[Explore Grayy →](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=pawse)**
+
+| Also from Grayy Labs | |
+|---|---|
+| **[Watchdawg](https://github.com/grayylabs/watchdawg)** | Cleans up your codebase and shows you that nothing broke |
+| **[Prowl](https://github.com/grayylabs/prowl)** | A product manager for your coding agent |
 
 ## Licence
 
